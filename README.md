@@ -1,4 +1,4 @@
-# StagePass — Event Ticket Booking System (Incubyte TDD Kata)
+# StagePass: Event Ticket Booking System (Incubyte TDD Kata)
 
 A full-stack **Event Ticket Booking System** built with **NestJS**, **TypeORM**, **PostgreSQL**, **React**, **TypeScript**, and **Tailwind CSS**, developed following strict **Test-Driven Development (Red-Green-Refactor)**, SOLID design principles, and transactional concurrency safety.
 
