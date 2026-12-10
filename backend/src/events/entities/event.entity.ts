@@ -6,6 +6,8 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 
+import { numericTransformer } from '../../common/transformers/numeric.transformer';
+
 export enum EventCategory {
   CONCERT = 'concert',
   CONFERENCE = 'conference',
@@ -13,12 +15,6 @@ export enum EventCategory {
   THEATRE = 'theatre',
   OTHER = 'other',
 }
-
-const numericTransformer = {
-  to: (value: number) => value,
-  from: (value: string | number) =>
-    typeof value === 'string' ? parseFloat(value) : value,
-};
 
 @Entity('events')
 export class Event {

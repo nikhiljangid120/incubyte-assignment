@@ -7,18 +7,13 @@ import {
   PrimaryGeneratedColumn,
 } from 'typeorm';
 import { User } from '../../auth/entities/user.entity';
+import { numericTransformer } from '../../common/transformers/numeric.transformer';
 import { Event } from '../../events/entities/event.entity';
 
 export enum BookingStatus {
   CONFIRMED = 'confirmed',
   CANCELLED = 'cancelled',
 }
-
-const numericTransformer = {
-  to: (value: number) => value,
-  from: (value: string | number) =>
-    typeof value === 'string' ? parseFloat(value) : value,
-};
 
 @Entity('bookings')
 export class Booking {
