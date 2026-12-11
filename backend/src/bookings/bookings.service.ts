@@ -29,6 +29,7 @@ export class BookingsService {
     }
 
     return this.dataSource.transaction(async (manager) => {
+      // Lock the event row for the duration of the transaction to prevent concurrent overselling
       const event = await manager.findOne(Event, {
         where: { id: eventId },
         lock: { mode: 'pessimistic_write' },
@@ -51,6 +52,7 @@ export class BookingsService {
       event.seatsAvailable -= tickets;
       await manager.save(Event, event);
 
+      // Snapshot ticketPrice at booking time so later admin price edits do not alter past receipts
       const totalPrice = Number((Number(event.ticketPrice) * tickets).toFixed(2));
       const booking = manager.create(Booking, {
         userId,
@@ -72,6 +74,7 @@ export class BookingsService {
     }
 
     return this.dataSource.transaction(async (manager) => {
+      // Lock the event row for the duration of the transaction to prevent concurrent overselling
       const event = await manager.findOne(Event, {
         where: { id: eventId },
         lock: { mode: 'pessimistic_write' },

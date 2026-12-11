@@ -37,6 +37,7 @@ export class EventsController {
     return this.eventsService.findUpcoming();
   }
 
+  // Declared before any dynamic :id route so "search" is never parsed as a UUID
   @Get('search')
   search(@Query() query: SearchEventsDto) {
     return this.eventsService.search(query);

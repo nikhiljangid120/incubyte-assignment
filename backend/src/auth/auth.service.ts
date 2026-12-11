@@ -32,6 +32,7 @@ export class AuthService {
   ) {}
 
   async register(dto: RegisterDto): Promise<AuthResponse> {
+    // Normalize email to lowercase so mixed-case duplicates cannot bypass unique checks
     const normalizedEmail = dto.email.trim().toLowerCase();
     const existingUser = await this.userRepository.findOne({
       where: { email: normalizedEmail },

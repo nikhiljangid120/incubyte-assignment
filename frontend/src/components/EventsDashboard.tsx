@@ -152,6 +152,7 @@ export function EventsDashboard({
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {events.map((event) => {
+            // Mirror backend booking guards in the UI so users cannot submit invalid orders
             const isPast = new Date(event.dateTime) <= new Date();
             const isSoldOut = event.seatsAvailable <= 0;
             const disabled = isPast || isSoldOut;
