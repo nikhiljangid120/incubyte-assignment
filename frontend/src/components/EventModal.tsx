@@ -10,8 +10,7 @@ interface EventModalProps {
 }
 
 const toLocalInputValue = (iso?: string) => {
-  if (!iso) return '';
-  const d = new Date(iso);
+  const d = iso ? new Date(iso) : new Date(Date.now() + 24 * 60 * 60 * 1000);
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 };
@@ -138,19 +137,20 @@ export function EventModal({ initialEvent, onClose, onSave }: EventModalProps) {
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="sm:col-span-1">
-              <label className="block text-xs text-slate-300 mb-1">
-                Date & Time
-              </label>
-              <input
-                type="datetime-local"
-                required
-                value={dateTime}
-                onChange={(e) => setDateTime(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white"
-              />
-            </div>
+          <div>
+            <label className="block text-xs text-slate-300 mb-1">
+              Date & Time
+            </label>
+            <input
+              type="datetime-local"
+              required
+              value={dateTime}
+              onChange={(e) => setDateTime(e.target.value)}
+              className="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs text-slate-300 mb-1">
                 Price (₹)
