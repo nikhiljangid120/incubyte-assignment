@@ -56,6 +56,19 @@ npm run dev
 
 ---
 
+## Screenshots
+
+### Events Dashboard (Admin & User Side-by-Side + Sold Out Guard)
+![Events Dashboard and Sold Out Guard](docs/screenshots/events-soldout.jpg)
+
+### Overbooking Validation Guard
+![Overbooking Guard](docs/screenshots/overbooking-guard.jpg)
+
+### My Bookings & Seat Restoration on Cancellation
+![My Bookings and Cancellation](docs/screenshots/bookings-cancellation.jpg)
+
+---
+
 ## Test Report
 
 Run tests locally:
